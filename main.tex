@@ -1,0 +1,31 @@
+\documentclass{ltjsarticle}
+
+\input{pre}
+\input{macros}
+
+\title{場の量子論 ノート}
+\author{\url{https://github.com/enosusta}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+% \begin{abstract}
+%
+% \end{abstract}
+\hypertarget{toc}{}
+\tableofcontents
+\clearpage
+\subfile{notes/rg}
+% \appendix
+% \renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
+% \renewcommand{\thesection}{\Alph{section}}
+\clearpage
+\nocite{*}
+\printbibliography[
+    heading=bibintoc,
+    title={参考文献}
+]
+
+\end{document}

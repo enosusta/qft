@@ -1,0 +1,181 @@
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+
+\section{くりこみ群}\label{sec:rg}
+
+\subsection{積分消去}\label{subsec:integrating-out}
+
+場の量子論が作用
+\begin{equation}
+    S_{\Lambda_0}[\varphi] = \int\dd^dx\,\qty[\frac{1}{2}\partial^\mu\varphi\partial_\mu\varphi + \sum_i \Lambda_0^{d-d_i}g_{i0}\mathcal{O}_i(x)]
+\end{equation}
+によって記述されているとする。
+各 $\mathcal{O}_i(x)$ は場とその導関数を $n_i$ 個含む（質量）次元 $d_i$ の Lorentz 不変な単項式であり，結合定数は $g_{i0}$ が無次元となるように明示的にカットオフスケール $\Lambda_0$ の因子を含めた。
+ここでカットオフとは，分配関数
+\begin{equation}
+    Z_{\Lambda_0}(g_{i0}) = \int_{C^\infty(M)_{\le \Lambda_0}}[D\varphi]\, e^{-S_{\Lambda_0}[\varphi]/\hbar}
+\end{equation}
+の積分が意味を持つように，エネルギーが高々 $\Lambda_0$ までに限ることで理論を正則化することを意味する。
+理論はこのスケールで定義されており，それより上で何が起こるかという問いには答えられない。
+それは理論を信用する最大のスケールであり，測定装置の分解能と考えても良い。
+いまのところ，作用は非常に一般的な形であり，含められるすべての項を許している。
+
+ここで，我々はこのカットオフより低いスケールの現象に興味があるとする。
+その場合，別のカットオフ $\Lambda<\Lambda_0$ を持つ別の理論が使えるはずである。
+これを構成するために $\Lambda$ と $\Lambda_0$ の間にあるモードを積分し，経路積分を実行することを考える。
+まず，一般の場を
+\begin{align}
+    \varphi(x) &= \int_{|p|\le\Lambda_0}\frac{\dd^dp}{(2\pi)^d}e^{ip\cdot x}\tilde{\varphi}(p)
+    \\
+    &= \int_{|p|\le\Lambda}\frac{\dd^dp}{(2\pi)^d}e^{ip\cdot x}\tilde{\varphi}(p) + \int_{\Lambda<|p|\le\Lambda_0}\frac{\dd^dp}{(2\pi)^d}e^{ip\cdot x}\tilde{\varphi}(p) \eqqcolon \phi(x) + \chi(x)
+\end{align}
+と分解する。\
+ここで $\phi(x)$ は低エネルギー部分，$\chi(x)$ は高エネルギー部分である。
+そして，高エネルギー部分 $\chi$ を積分消去することで，低エネルギー部分だけを含むスケール $\Lambda$ の\textbf{有効作用}（effective action）
+\begin{equation}
+    S_\Lambda^\text{eff}[\phi] \coloneqq -\hbar\log\qty[\int_{C^\infty(M)_{(\Lambda,\Lambda_0)}}[D\chi]\, e^{-S_{\Lambda_0}[\phi+\chi]/\hbar}]
+\end{equation}
+が得られる。
+さらに場を分解し積分消去することで，より低いスケールの有効作用を得ることもできる。
+
+\subsubsection{走る結合定数}
+
+スケール $\Lambda$ の有効作用から得た分配関数
+\begin{equation}
+    Z_\Lambda(g_i(\Lambda)) = \int_{C^\infty(M)_{\le\Lambda}}[D\varphi]\, e^{-S_\Lambda^\text{eff}[\varphi]/\hbar}
+\end{equation}
+は，初めの分配関数と全く同じである：
+\begin{equation}
+    Z_\Lambda(g_i(\Lambda)) = Z_{\Lambda_0}(g_{i0};\Lambda_0)
+\end{equation}
+特にスケールを無限小だけ下げると，これは\textbf{くりこみ群方程式}（分配関数に対する\textbf{Callan-Symanzik 方程式}）
+\begin{equation}
+    \Lambda\dv{Z_\Lambda(g_i)}{\Lambda} = \qty(\Lambda\left.\pdv{\Lambda}\right|_{g_i}+\Lambda\dv{g_i}{\Lambda}\left.\pdv{g_i}\right|_{\Lambda})Z_\Lambda(g_i) = 0
+\end{equation}
+となる。
+これは，\underLine{場を積分消去してスケールを変えると，結合定数はその変化を埋め合わせるように「走り（running）」，分配関数はスケールに依存しない}ことが分かる。
+この結合定数の走りは非常に重要なので，特別に\textbf{ベータ関数}（beta-function）と呼び，
+\begin{equation}
+    \beta_i(g_j) \coloneqq \Lambda\dv{g_i}{\Lambda}
+\end{equation}
+と定義する。
+このベータ関数は一般に
+\begin{equation}
+    \beta_i(g_j) = (d_i-d)g_i + \beta_i^{\text{quant}}(g_j)
+\end{equation}
+という形をとる。
+第1項は因子 $\Lambda^{d-d_i}$ の微分によって生じ，第2項は積分消去によって生じる補正を表す。
+これを決定するには，実際に積分を実行する必要がある。
+
+最も一般的な作用から出発したので，有効作用も同じ形で係数だけが異なる
+\begin{equation}
+    S_{\Lambda}^\text{eff}[\phi] = \int\dd^dx\,\qty[\frac{Z_\Lambda}{2}\partial^\mu\phi\partial_\mu\phi + \sum_i \Lambda^{d-d_i}Z_\Lambda^{n_i/2}g_i(\Lambda)\mathcal{O}_i(x)]
+\end{equation}
+という形をとる。
+ここで\textbf{波動関数くりこみ因子}（wavefunction renormalization factor）と呼ばれる因子 $Z_\Lambda$ は積分消去によって運動項の係数も変化することを表しており，各スケールで\textbf{くりこまれた場}（renormalized field）を
+\begin{equation}\label{eq:field-rg}
+    \varphi \coloneqq Z_\Lambda^{1/2}\phi
+\end{equation}
+と定義することで運動項を規格化できる。
+結合定数に含めた因子 $Z_\Lambda^{1/2}$ は場の再定義\eqref{eq:field-rg}によってちょうど有効作用から取り除かれるように含めておいた。
+このように新たに生じる因子について\textbf{異常次元}（anomalous dimension）を
+\begin{equation}
+    \gamma_{\phi} \coloneqq -\frac{1}{2}\Lambda\dv{\log Z_\Lambda}{\Lambda}
+\end{equation}
+と定義する。
+これもベータ関数と同様に積分消去によって補正される。
+もし理論が複数種類の場を含む場合は，それぞれの場に対して波動関数くりこみ因子と異常次元が定義される。
+
+\subsubsection{異常次元}
+
+スケール $\Lambda$ の理論を用いて $n$ 点相関関数
+\begin{equation}
+    \braket{\phi(x_1)\cdots\phi(x_n)} \coloneqq \frac{1}{Z}\int_{C^\infty(M)_{\le\Lambda}}[D\phi]\,e^{-S_\Lambda^\text{eff}[Z_{\Lambda}^{1/2}\phi;g_i(\Lambda_0)]/\hbar}\phi(x_1)\cdots\phi(x_n)
+\end{equation}
+を計算することを考える。
+くりこまれた場 $\varphi\coloneqq Z_\Lambda^{1/2}\phi$ を用いた場合，
+\begin{equation}
+    \braket{\phi(x_1)\cdots\phi(x_n)} = Z_\Lambda^{-n/2}\braket{\varphi(x_1)\cdots\varphi(x_n)} \eqqcolon Z_\Lambda^{-n/2}\Gamma_\Lambda^{(n)}(x_1,\ldots,x_n;g_i(\Lambda))
+\end{equation}
+となる。
+挿入された場が $\Lambda$ より十分低いスケールのモードだけを含む場合，より低いスケールの理論を用いても同じ相関関数が得られるはずであり，その場合，
+\begin{equation}
+    Z_{s\Lambda}^{-n/2}\Gamma_{s\Lambda}^{(n)}(x_1,\ldots,x_n;g_i(s\Lambda)) = Z_\Lambda^{-n/2}\Gamma_{\Lambda}^{(n)}(x_1,\ldots,x_n;g_i(\Lambda))\quad (s<1)
+\end{equation}
+が成り立つ。
+特に，スケールを無限小だけ下げると，これは相関関数に対する Callan-Symanzik 方程式
+\begin{equation}
+    \Lambda\dv{\Lambda}\Gamma_\Lambda^{(n)} = \qty(\Lambda\pdv{\Lambda}+\beta_i\pdv{g_i}+n\gamma_\phi)\Gamma_\Lambda^{(n)} = 0
+\end{equation}
+となる。
+これは，\underLine{スケールを下げても相関関数が変わらないように，結合定数と波動関数くりこみ因子が変化する}ことを表している。
+
+さらに，Poincaré 不変な理論では，相関関数は挿入点の間の距離に依存するので，その典型的な距離を $\Lambda$ とは異なるスケールとして導入でき，有用なくりこみの別解釈が得られる。
+これを得るためには，まず上と同様に $(s\Lambda,\Lambda]$ のモードを積分消去した後，空間の座標を $x^\mu \mapsto {x'}^\mu\coloneqq sx^\mu$ と変化させる。
+このとき，場を
+\begin{equation}
+    \phi(sx) = s^{(2-d)/2}\phi(x)
+\end{equation}
+と変換すれば運動項は不変である。
+さらに $\Lambda \to \Lambda/s$ と元に戻せば，作用の残りの項も不変である。
+これらの操作を組み合わせると，
+\begin{equation}
+    \Gamma_\Lambda^{(n)}(x_1,\ldots,x_n;g_i(\Lambda)) = \qty(s^{d-2}\frac{Z_\Lambda}{Z_{s\Lambda}})^{n/2}\Gamma_\Lambda^{(n)}(sx_1,\ldots,sx_n;g_i(s\Lambda))
+\end{equation}
+となる。
+これは初めに点 $x_i/s$ に場を挿入したと思えば，
+\begin{equation}
+    \Gamma_\lambda^{(n)}(x_1/s,\ldots,x_n/s;g_i(\Lambda)) = \qty(s^{d-2}\frac{Z_\Lambda}{Z_{s\Lambda}})^{n/2}\Gamma_\Lambda^{(n)}(x_1,\ldots,x_n;g_i(s\Lambda))
+\end{equation}
+とも書ける。
+左辺は，結合定数 $g_i(\Lambda)$ の理論で計算した，演算子間の距離が $|x_i-x_j|/s$ の相関関数であり，$s\to 0$ で長距離（IR）の性質を探る。一方で，右辺からは，すべての間隔を固定したまま異なる結合定数 $g_i(s\Lambda)$ の理論で計算しても同じ結果が得られることが分かる。これは，\underLine{高エネルギー部分を積分消去したことで残る低エネルギー部分が理論の長距離的な性質を記述する}ことを示している。
+
+さらにここから異常次元の物理的な意味も理解できる。
+右辺の $s^{n(d-2)/2}$ という因子は，ちょうど質量次元 $n(d-2)/2$ の相関関数に期待される古典的なスケーリングである。
+高エネルギー部分を積分消去することで，この古典的なスケーリングに加えて，波動関数くりこみ因子の変化による補正が生じる。
+具体的に $s=1-\delta s,\,0<\delta s\ll 1$ とすると，各場の挿入に対して
+\begin{equation}
+    \qty(s^{d-2}\frac{Z_\Lambda}{Z_{s\Lambda}})^{1/2} = 1 + \qty(\frac{d-2}{2}+\gamma_\phi)\delta s + O(\delta s^2)
+\end{equation}
+となるので，相関関数は質量次元
+\begin{equation}
+    \Delta_\phi \coloneqq \frac{d-2}{2} + \gamma_\phi
+\end{equation}
+でスケーリングするかのように振る舞う。この $\Delta_\phi$ を\textbf{スケーリング次元}（scaling dimension）と呼ぶ。
+つまり，\underLine{異常次元 $\gamma_\phi$ とは，古典的なスケーリングを示す質量次元と量子論における実際のスケーリング次元との差を表すものである}。
+
+%==========
+
+\subsection{くりこみ群の流れ}\label{subsec:rg-flow}
+
+元の理論と有効理論を比較したいが，それぞれの理論は異なるカットオフとともに定義されているので，直接比較することはできない。
+そこで有効理論の長さと運動量を次のように再スケールする：
+\begin{equation}
+    x^\mu \mapsto {x'}^\mu \coloneqq \frac{\Lambda}{\Lambda_0}x^\mu,\quad p_\mu \mapsto {p'}_\mu \coloneqq \frac{\Lambda_0}{\Lambda}p_\mu
+\end{equation}
+これは系をより大きな長さのスケールで見るために視野を引く操作とみなせる。
+また，積分消去によって一般には波動関数くりこみ因子が生じるが，積分変数を常にくりこまれた場に取ることができるので，そのように規格化して比較する。
+しかし，運動項が消失する状況に出会ったら，この選択を考え直す必要がある。
+
+以上の手続きが\textbf{くりこみ群}（変換）（renormalization group (transformations)）である。
+しかし，「くりこみ群」という名称はあまり良いものではない。
+1度の操作を複数回にどう分割しても同じ結果を与えるし，何もしないという選択も可能なので，群構造の気配はあるが，可逆ではない。
+より正確な名前は「くりこみ半群」，いや「くりこみモノイド」であろう。
+しかし名前は深く定着しており，今更別の呼び方をするわけにもいかない。
+まとめると，くりこみ群の手続きは以下の通りである：
+\begin{enumerate}
+    \item 粗視化：高エネルギー部分を積分消去する。
+    \item スケールの固定：長さと運動量を再スケールする。
+    \item 場の規格化：波動関数くりこみ因子を用いて場を再定義する。
+\end{enumerate}
+この操作はより正確には運動量空間におけるくりこみ群を呼ばれている。
+この形式は連続的な場を扱う際に有用であり，ここではこの形式で議論する。
+一方で，実空間におけるくりこみ群もあり，これは Ising 模型のような格子系を扱う際に有用である。
+これらは多少異なるが本質的には同じものである。
+
+\subsubsection{普遍性}
+
+くりこみ群変換の下で何が起きるかを理解するために，結合定数によってパラメータ付けされた空間（理論空間）で，すべてのベータ関数が消えるような特殊な理論から出発することを考える。つまり，初期の結合定数を $\beta_j|_{g_i=g_i*}=0$ となるような特定の値 $g_{i0}=g_i^*$ にする。このような点を\textbf{固定点}（fixed point）と呼ぶ。たとえば，これは自由理論のような，すべての結合定数がゼロである理論が該当する。そのような点は特に \textbf{Gauss 固定点}と呼ばれる。しかし，結合定数を上手く調整すれば，非自明な補正を正確に相殺するような非自明な固定点も見つかる可能性はある。
+
+\end{document}
