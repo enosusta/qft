@@ -169,6 +169,8 @@
     \item スケールの固定：長さと運動量を再スケールする。
     \item 場の規格化：波動関数くりこみ因子を用いて場を再定義する。
 \end{enumerate}
+この操作は，結合定数によってパラメータ付けされた空間（理論空間）において，\textbf{くりこみ群の流れ}（renormalization group flow）と呼ばれる流れを生み出す。
+
 この操作はより正確には運動量空間におけるくりこみ群を呼ばれている。
 この形式は連続的な場を扱う際に有用であり，ここではこの形式で議論する。
 一方で，実空間におけるくりこみ群もあり，これは Ising 模型のような格子系を扱う際に有用である。
@@ -176,11 +178,186 @@
 
 \subsubsection{普遍性}
 
-くりこみ群変換の下で何が起きるかを理解するために，結合定数によってパラメータ付けされた空間（理論空間）で，すべてのベータ関数が消えるような特殊な理論から出発することを考える。
+くりこみ群変換の下で何が起きるかを理解するために，理論空間の中で，すべてのベータ関数が消えるような特殊な理論から出発することを考える。
 つまり，初期の結合定数を $\beta_j|_{g_i=g_i*}=0$ となるような特定の値 $g_{i0}=g_i^*$ にする。
 このような点を\textbf{固定点}（fixed point）と呼ぶ。
 たとえば，これは自由理論のような，すべての結合定数がゼロである理論が該当する。
 そのような点は特に \textbf{Gauss 固定点}と呼ばれる。
 しかし，結合定数を上手く調整すれば，非自明な補正を正確に相殺するような非自明な固定点も見つかる可能性はある。
+
+$g_i^*$ がスケールに依存しないことは相関関数に対して重要な結果をもたらす。
+このとき，異常次元 $\gamma_\phi(g_i^*)\eqqcolon \gamma_\phi^*$ も他の結合定数の関数なのでスケールに依存せず，2点関数に対する Callan-Symanzik 方程式は
+\begin{equation}\label{eq:2-pt-cs}
+    \Lambda\pdv{\Gamma_\Lambda^{(2)}(x,y)}{\Lambda} = -2\gamma_\phi^*\Gamma_\Lambda^{(2)}(x,y)
+\end{equation}
+となり，$\Gamma^{(2)}$ はスケール $\Lambda$ の斉次関数になる。
+Lorentz 不変性より，2点関数は挿入点 $x,y$ について $|x-y|$ を通してのみ依存し，また次元解析から
+\begin{equation}
+    \Gamma_\Lambda^{(2)}(x,y;g_i^*) = \braket{\phi(x)\phi(y)} = \Lambda^{d-2}G(\Lambda|x-y|,g_i^*)
+\end{equation}
+となる。
+したがって，固定点における2点関数の形は，
+\begin{equation}
+    \Gamma_\Lambda^{(2)}(x,y;g_i^*) = \frac{\Lambda^{d-2}}{\Lambda^{2\Delta_\phi}}\frac{c(g_i^*)}{|x-y|^{2\Delta_\phi}} \sim \frac{c(g_i^*)}{|x-y|^{2\Delta_\phi}}
+\end{equation}
+となる。
+ここで $c(g_i^*)$ は挿入点に依存しない定数である。
+相関関数のこのような振る舞いはスケール不変な理論に特徴的である。
+これは電磁気学の Coulomb の法則のように，\underLine{相互作用が長距離に及ぶ}ことを示している。
+
+\begin{proof}
+    簡単のために $r\coloneqq |x-y|$ として，無次元変数 $u\coloneqq \Lambda |x-y|$ を導入する。
+    2点関数に対する Callan-Symanzik 方程式\eqref{eq:2-pt-cs}の左辺は，
+    \begin{align}
+        \Lambda\pdv{\Lambda}\Gamma_\Lambda^{(2)} &= \Lambda\pdv{\Lambda}[\Lambda^{d-2}G(u,g_i^*)]
+        \\
+        &= (d-2)\Lambda^{d-2}G(u,g_i^*) + \Lambda^{d-2}u G'(u,g_i^*)
+    \end{align}
+    となるので，Callan-Symanzik 方程式は
+    \begin{equation}
+        (d-2)G(u,g_i^*) + u G'(u,g_i^*) = -2\gamma_\phi^*G(u,g_i^*)
+    \end{equation}
+    すなわち，$G$ に関する常微分方程式
+    \begin{equation}
+        u G'(u,g_i^*) = -(d-2+2\gamma_\phi^*)G(u,g_i^*) = -2\Delta_\phi G(u,g_i^*)
+    \end{equation}
+    となる。変数分離すると，
+    \begin{equation}
+        \frac{\dd G}{G} = -2\Delta_\phi \frac{\dd u}{u}
+    \end{equation}
+    となるので，両辺を積分すると
+    \begin{equation}
+        \log G = -2\Delta_\phi \log u + \log c(g_i^*)
+    \end{equation}
+    すなわち，
+    \begin{equation}
+        G(u,g_i^*) = \frac{c(g_i^*)}{u^{2\Delta_\phi}}
+    \end{equation}
+    となる。したがって，2点関数は
+    \begin{align}
+        \Gamma_\Lambda^{(2)}(x,y;g_i^*) &= \Lambda^{d-2}G(\Lambda r:g_i^*)
+        \\
+        &= \Lambda^{d-2}\frac{c(g_i^*)}{(\Lambda r)^{2\Delta_\phi}} = \frac{\Lambda^{d-2}}{\Lambda^{2\Delta_\phi}}\frac{c(g_i^*)}{r^{2\Delta_\phi}}
+    \end{align}
+    となる。
+\end{proof}
+
+さらに計量に対する分配関数の変化は，エネルギー運動量テンソルの期待値によって，
+\begin{equation}
+    \delta g^{\mu\nu}(x)\frac{\delta}{\delta g^{\mu\nu}(x)}\log Z = -\left\langle\frac{\delta S}{\delta g^{\mu\nu}(x)}\right\rangle = -\frac{1}{2}\delta g^{\mu\nu}(x)\braket{T_{\mu\nu}(x)}
+\end{equation}
+と表せるので，特にスケール変換 $g^{\mu\nu}\mapsto e^{2\sigma} g^{\mu\nu}$ の下での不変性から，$\braket{T^\mu{}_\mu}=0$ が従う。
+実は，スケール不変な Lorentz 不変かつユニタリーな場の量子論は，より大きな共形変換群の下でも不変であることが信じられており，\underLine{くりこみ群の固定点は\textbf{共形場理論}（conformal field theory, CFT）である}と考えられている\footnote{
+    これは少なくとも2次元では正しいことが知られている\cite{Zamolodchikov:1986gt,Polchinski:1987dy}。少し古いがこの問題の包括的なレビューとして\cite{Nakayama:2013is}がある。4次元に関しては最近 OpenAI の AI によって証明されたという噂がある\cite{Nakayama:2026owv}。
+}。
+
+次に固定点近傍 $g_i*+\delta g_i$ の理論を考える。
+その場合，
+\begin{equation}
+    \Lambda\left.\pdv{g_i}{\Lambda}\right|_{g_j^*+\delta g_j} = B_{ij}\delta g_j + O(\delta g^2)
+\end{equation}
+でなければならない。
+ここで $B_{ij}$ は定数の無限次元行列であり，その固有値を $\Delta_i-d$，対応する固有ベクトルを $\sigma_i$ と置く。
+古典的には作用に含めたスケール $\Lambda$ の明示的な冪がスケーリングを決めるため，$\Delta_i=d_i$ となることが期待される。
+しかし，相関関数の場合と同様に，積分消去によって一般にスケーリングに補正が生じるため，$\Delta_i$ は一般に $d_i$ とは異なる。
+このときの差
+\begin{equation}
+    \gamma_i \coloneqq \Delta_i - d_i
+\end{equation}
+を演算子の\textbf{異常次元}（anomalous dimension）と呼び，$\Delta_i$ をその演算子の\textbf{スケーリング次元}（scaling dimension）と呼ぶ。
+
+そこで $B_{ij}$ の固有ベクトルの方向に摂動を加えることを考える。
+これは作用の中のいくつかの対応する演算子の線形結合の前の結合を非ゼロにするということである。
+これらの固有演算子は場とその導関数の単項式 $\mathcal{O}_i$ とは一般に異なり，実際にはそれらが複雑に \textbf{mix} された線形結合からなる。
+その場合，
+\begin{equation}
+    \Lambda\dv{\sigma_i}{\lambda} = (\Delta_i-d)\sigma_i + O(\sigma^2)
+\end{equation}
+となるので，この次数でくりこみ群の流れは，
+\begin{equation}
+    \sigma_i(\Lambda) = \qty(\frac{\Lambda}{\Lambda_0})^{\Delta_i-d}\sigma_i(\Lambda_0)
+\end{equation}
+となる。
+したがって，固定点近傍に $\Delta_i>d$ の演算子への結合を含めると，スケール $\Lambda$ を下げるにつれて，この結合は小さくなり，再び同じ固定点に戻る。
+このような IR の性質に無関係な演算子は \textbf{irrelevant} であると呼ばれる。
+古典的には場やその導関数を次々と掛けることでいくらでも高い質量次元の演算子を作れるので，無限次元の理論空間の中の大部分（\textbf{臨界面}（critical surface））が同じ固定点に流れ込むことになる。
+一方で，$\Delta_i<d$ の演算子への結合は，スケール $\Lambda$ を下げるにつれて大きくなり，固定点からどんどん遠ざかり，永遠にさまよい続けるか，別の固定点 $g_i^{**}$ に到達する\footnote{
+    実は同じところを周回する流れも存在する。
+}。
+このような IR の性質に関係する演算子は \textbf{relevant} であると呼ばれる。
+この場合は，逆に場やその導関数を次々と掛けていくとスケーリング次元が時空次元 $d$ を超えるため，relevant な演算子は irrelevant な演算子よりもはるかに少なく有限次元空間を成す。
+残る $\Delta_i=d$ の演算子への結合は，スケール $\Lambda$ を下げても変化せず，通常は最終的に relevant か irrelevant にはなるものの，長い間その場に留まり続ける。
+このような演算子は \textbf{marginal} であると呼ばれ，現象論的に重要や役割を持っている。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{example-image}
+    \caption{理論空間におけるくりこみ群の流れの模式図}
+    \label{fig:rg-flow}
+\end{figure}
+
+一般の場の量子論の作用はありとあらゆる種類の演算子を含むので，固定点の外のどこかに存在するが，くりこみ群変換の下で大半の irrelevant な演算子は抑制され，relevant な演算子が増大し，多くの異なる理論が IR で同じ固定点に流れ込むことになる。
+このような性質を\textbf{普遍性}（universality）と呼び，同じ固定点に流れ込む理論は，同じ\textbf{普遍性のクラス}（universality class）に属するという。
+したがって，\underLine{同じ普遍性のクラスに属する理論はミクロには非常に異なっていながらも，長距離的にはすべて同じに見えてしまう}。
+逆に言えば，あるエネルギースケールの現象を調べる上で，それよりはるかに高いスケールの構造は文字通り無関係である。
+これが物理学，さらには科学を行える理由のひとつである\footnote{
+    高エネルギーの物理への理解を我々から遠ざけている理由は普遍性だけではない。
+    宇宙検閲仮設（cosmic censorship hypothesis）は，曲率の高い領域をすべてブラックホールの地平面に覆い隠し，インフレーションは宇宙開闢の歴史を洗い流す。
+}。
+
+\subsubsection{相殺項と連続極限}
+
+有限のスケールでの実験などを動機として，ある特定の低エネルギー理論を考えたとき，理論の予言を変えずに，カットオフ $\Lambda_0$ を取り除くにはどうすればよいだろうか？
+この操作は場が任意に小さいスケールでゆらぐことを許すので，理論の\textbf{連続極限}（continuous limit）と呼ばれる。
+
+まず初期の結合係数 $g_i^0$ が臨界面上にある場合を考える。
+この場合，$\Lambda_0\to\infty$ としても，すべての irrelevant な演算子は $\Lambda/\Lambda_0$ の正の冪で抑制されるので，固定した任意のスケール $\Lambda$ で得られる理論は，
+\begin{equation}
+    \lim_{\Lambda_0\to\infty}\qty[\int_{C^\infty(M)_{(\Lambda,\Lambda_0]}}[D\chi]\, e^{-S_{\Lambda_0}[\phi+\chi]/\hbar}]
+\end{equation}
+となる。
+ただし，極限は経路積分を計算した後に取る。
+これで得られるスケール $\Lambda$ の有効理論は，実際には $\Lambda$ に依存しない共形場理論である。
+
+さて，Yang--Mils 理論や QCD のような作用に relevant な演算子や marginal な演算子が含まれる理論の連続極限はどう理解できるだろうか？
+そこで，初期の結合定数が臨界面の近くにある場合を考える。
+このとき，くりこみ群変換を行うと理論はしばらく固定点 $g_i^*$ に近づくが，最終的には遠ざかる。
+ここで，理論が $g_i^*$ に最も近づくときのスケールを $\mu$ とする。
+くりこみ群の流れは初期条件によって決まるので，$\mu$ は初期の結合定数 $g_i^0$ の関数となり，次元解析から
+\begin{equation}
+    \mu = \Lambda_0 f(g_i^0)
+\end{equation}
+となる。
+臨界面上の理論は固定点に流れ込むので，臨界面上で $f=0$ となる。
+したがって，\underLine{$\Lambda_0\to\infty$ でスケール $\mu$ が有限の理論を得るためには，初期の結合定数を上手く調整（fine-tune）しなければならない}。
+臨界面の余次元は高々有限なので，この調整は実際に可能である。
+
+この調整は場とカットオフ $\Lambda_0$ に依存する\textbf{相殺項}（counter term）を導入し
+\begin{equation}
+    S_{\Lambda_0}[\varphi] \to S_{\Lambda_0}[\varphi] + S_\text{ct}[\varphi,\Lambda_0]
+\end{equation}
+と修正して実現する。
+これまで考えてきた有効作用はすでに場とその導関数の可能なすべての単項式を含むので，この相殺項はそれらの係数を調整する役割を果たす。
+この調整は，初期の高エネルギー理論を変更することであり，結合定数の走りとは異なる。
+より正確には相殺項は極限
+\begin{equation}
+    e^{-S_\Lambda^\text{eff}[\phi]/\hbar} = \lim_{\Lambda_0\to\infty}\int_{C^\infty(M)_{(\Lambda,\Lambda_0]}}[D\chi]\,\exp[-\frac{S[\phi+\chi]}{\hbar}-S_\text{ct}[\phi+\chi,\Lambda_0]]
+\end{equation}
+が存在するように調整しなければならない。
+そうすれば，$\Lambda_0\to\infty$ によって有限スケール $\Lambda$ でくりこまれた relevant な結合や marginal な結合を持つ理論が得られる。
+
+実際に経路積分を評価するには，まず元の作用 $S$ を用いて量子補正を計算する。
+これらの補正はカットオフ $\Lambda_0$ に依存し，一般には $\Lambda_0\to\infty$ で発散する。
+そこで，この発散を相殺するように相殺項 $S_\text{ct}$ を導入する。
+以下の節で，この手続きを明示的に行うことにする。
+
+さて，ある実験結果を説明するために irrelevant な演算子を含む必要があることが分かったとする。
+連続極限を取ると，そのような演算子は抑制されてしまうので，その存在はその理論が任意に高いエネルギーまで有効であり得ず，新しい物理が現れる有限のスケールが存在するということを教えてくれる。
+例えば，$\pi$ 中間子と核子の散乱では，このスケールは約 217 MeV で訪れて QCD の存在を示し，放射性 $\beta$ 崩壊では約 250 GeV で訪れて電弱理論の存在を示す。
+重力では約 $10^{19}$ GeV で訪れるはずであるが，おそらく場の量子論という概念自体が道を譲らなければならないだろう。
+
+%==========
+
+\subsection{ベータ関数の計算}\label{subsec:beta-fn}
 
 \end{document}
